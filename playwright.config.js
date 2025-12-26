@@ -1,12 +1,10 @@
-const { defineConfig } = require("@playwright/test");
-
-const browserName = process.env.BROWSER || "chromium";
+const isCI = !!process.env.CI;
 
 module.exports = defineConfig({
   testDir: "./src/tests",
 
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 2 : 4,
+  retries: isCI ? 2 : 0,
+  workers: isCI ? 2 : 4,
 
   reporter: [["html"], ["list"]],
 
@@ -16,10 +14,10 @@ module.exports = defineConfig({
       use: {
         browserName,
         baseURL: process.env.BASE_URL || "https://www.saucedemo.com",
+        headless: isCI,
         trace: "on-first-retry",
         screenshot: "only-on-failure",
         video: "retain-on-failure",
-        headless: false,
       },
     },
   ],
