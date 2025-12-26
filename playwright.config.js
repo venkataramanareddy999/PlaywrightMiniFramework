@@ -1,3 +1,6 @@
+const { defineConfig } = require("@playwright/test");
+
+const browserName = process.env.BROWSER || "chromium";
 const isCI = !!process.env.CI;
 
 module.exports = defineConfig({
